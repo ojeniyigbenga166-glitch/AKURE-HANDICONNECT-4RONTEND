@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Akure HandiConnect
+
+Frontend application for **Akure HandiConnect**, a local services marketplace connecting households and businesses with trusted, verified artisans in Akure, Ondo State, Nigeria.
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS (v4 with Turbopack engine)
+- **Linting:** ESLint 9 (Flat Config with `eslint-config-next`)
+- **Package Manager:** npm
+
+## Project Structure
+
+```text
+akurehandi-connect/
+├── public/
+│   ├── images/              # Static raster and vector images
+│   └── icons/               # Brand and UI icons
+├── src/
+│   ├── app/                 # Next.js App Router (pages, layouts, globals.css)
+│   │   ├── favicon.ico
+│   │   ├── globals.css      # Brand theme tokens and Tailwind CSS imports
+│   │   ├── layout.tsx       # Root layout and metadata
+│   │   └── page.tsx         # Initial entry page
+│   ├── components/          # Reusable UI components
+│   ├── features/            # Feature-sliced modules (artisans, bookings, reviews)
+│   ├── hooks/               # Custom React hooks
+│   ├── lib/                 # Utility functions and shared clients
+│   └── types/               # TypeScript interfaces and global type definitions
+├── .env.example             # Safe environment variable placeholders
+├── .gitignore               # Git ignored patterns
+├── AGENTS.md                # AI agent guidance for Next.js conventions
+├── eslint.config.mjs        # ESLint flat configuration
+├── next.config.ts           # Next.js compiler and bundler options
+├── package.json             # Project dependencies and npm scripts
+├── tsconfig.json            # TypeScript compiler configuration with @/* path alias
+└── README.md
+```
+
+## Brand Identity & Colors
+
+Visual identity color tokens are centralized as CSS custom properties in `src/app/globals.css`:
+
+- **Deep Navy Blue** (`--brand-navy: #0A192F`): Primary text, trust, and contrast.
+- **Brand Orange** (`--brand-orange: #EA580C`): HandiConnect signature accent.
+- **Light Neutrals** (`--brand-white: #FFFFFF`, `--brand-neutral-bg: #F8FAFC`, `--brand-neutral-border: #E2E8F0`): Clean, accessible backgrounds and surfaces.
+- **Verification Green** (`--brand-success: #16A34A`): Strictly reserved for verified badges and success statuses.
 
 ## Getting Started
 
-First, run the development server:
-
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment
+Copy the example environment file:
+```bash
+cp .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Run Development Server
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+### 4. Code Quality & Build Checks
+```bash
+# Run ESLint
+npm run lint
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Run production build
+npm run build
+```

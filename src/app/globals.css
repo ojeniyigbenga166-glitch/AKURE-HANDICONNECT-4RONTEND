@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ==========================================================================
+     Akure HandiConnect Brand Color System
+     Centralized CSS custom properties for brand consistency:
+     - Deep navy blue for primary text, trust, and contrast
+     - Orange for the HandiConnect brand accent
+     - White and very light neutral backgrounds
+     - Green reserved strictly for verification or success indicators
+     ========================================================================== */
+
+  /* Deep Navy Blue */
+  --brand-navy: #0A192F;
+  --brand-navy-light: #1E2E48;
+  --brand-navy-dark: #060D1A;
+
+  /* Brand Accent Orange */
+  --brand-orange: #EA580C;
+  --brand-orange-hover: #C2410C;
+  --brand-orange-light: #FFF7ED;
+
+  /* Light Neutral Backgrounds & Surfaces */
+  --brand-white: #FFFFFF;
+  --brand-neutral-bg: #F8FAFC;
+  --brand-neutral-card: #FFFFFF;
+  --brand-neutral-border: #E2E8F0;
+  --brand-neutral-muted: #64748B;
+
+  /* Verification & Success Green */
+  --brand-success: #16A34A;
+  --brand-success-light: #F0FDF4;
+
+  /* Base Application Variables */
+  --background: var(--brand-white);
+  --foreground: var(--brand-navy);
 }
 
 @theme inline {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-light: var(--brand-navy-light);
+  --color-brand-navy-dark: var(--brand-navy-dark);
+
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-hover: var(--brand-orange-hover);
+  --color-brand-orange-light: var(--brand-orange-light);
+
+  --color-brand-neutral-bg: var(--brand-neutral-bg);
+  --color-brand-neutral-card: var(--brand-neutral-card);
+  --color-brand-neutral-border: var(--brand-neutral-border);
+  --color-brand-neutral-border-subtle: var(--brand-neutral-border);
+  --color-brand-neutral-muted: var(--brand-neutral-muted);
+
+  --color-brand-success: var(--brand-success);
+  --color-brand-success-light: var(--brand-success-light);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
